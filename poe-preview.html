@@ -1,0 +1,1962 @@
+<!DOCTYPE html><html><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"><meta http-equiv="x-dns-prefetch-control" content="off"><script src="https://puc.poecdn.net/authenticated_preview_page/standard.3ef2c256959faf5a756d.js"></script>
+    <meta charset="utf-8">
+    <title>Poe</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://puc.poecdn.net/authenticated_preview_page/disableWebRTC.9710cebe07429a9e8e06.js"></script><meta name="x-poe-allow-downloads" content="true"><meta name="x-poe-datastore-behavior" content="disabled"><script src="https://puc.poecdn.net/authenticated_preview_page/tw.b9024aecac666455e183.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/deps.faccd16000d314dc16d5.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/exports.b0f0f482cdeb5302b0b9.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/renderer.75c73ae6b4235f62945a.js"></script><script>Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _react = require('react'); var _react2 = _interopRequireDefault(_react);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var _lucidereact = require('lucide-react');
+
+const STORAGE_KEY = "product-registration-tracker-ribbon-v5";
+
+const CATEGORIES = ["Pharma", "Supplements", "Cosmo"];
+const MONTHS = Array.from({ length: 24 }, (_, i) => `M${i + 1}`);
+
+const DEPARTMENTS = [
+  "Regulatory Affairs",
+  "R&D / Formulation",
+  "Analytical Development / QC",
+  "Manufacturing / CMC Operations",
+  "QC / Stability Team",
+  "Clinical / BE Team",
+  "Quality Assurance",
+  "Medical / Pharmacovigilance",
+  "Artwork / Packaging",
+  "Legal",
+  "Business / Commercial / Pricing",
+  "Local Agent / Egypt Affiliate",
+  "Supply Chain / Commercial / QA",
+  "Cross-Functional",
+];
+
+const STATUS_OPTIONS = [
+  "Not Started",
+  "In Progress",
+  "Under Review",
+  "Blocked",
+  "Completed",
+];
+
+const PRIORITY_OPTIONS = ["Low", "Medium", "High", "Critical"];
+const RISK_OPTIONS = ["Low", "Medium", "High"];
+
+const STATUS_STYLES = {
+  "Not Started": "bg-slate-100 text-slate-700 border-slate-200",
+  "In Progress": "bg-blue-100 text-blue-700 border-blue-200",
+  "Under Review": "bg-amber-100 text-amber-700 border-amber-200",
+  "Blocked": "bg-red-100 text-red-700 border-red-200",
+  "Completed": "bg-emerald-100 text-emerald-700 border-emerald-200",
+};
+
+const PRIORITY_STYLES = {
+  Low: "bg-slate-100 text-slate-700 border-slate-200",
+  Medium: "bg-yellow-100 text-yellow-700 border-yellow-200",
+  High: "bg-orange-100 text-orange-700 border-orange-200",
+  Critical: "bg-red-100 text-red-700 border-red-200",
+};
+
+const DEFAULT_TASKS = [
+  {
+    task: "Registration strategy and route confirmation",
+    department: "Regulatory Affairs",
+    deliverable: "Strategy memo and registration roadmap",
+    startMonth: 1,
+    endMonth: 2,
+    dependency: "None",
+    status: "In Progress",
+    owner: "Regulatory Lead",
+    dueDate: "2026-04-15",
+    priority: "High",
+    comments: "Awaiting final route confirmation.",
+    lastUpdate: "2026-03-22",
+    risk: "Medium",
+  },
+  {
+    task: "Gap assessment",
+    department: "Regulatory Affairs",
+    deliverable: "EDA gap assessment and dossier matrix",
+    startMonth: 1,
+    endMonth: 3,
+    dependency: "Registration strategy and route confirmation",
+    status: "Not Started",
+    owner: "Regulatory Specialist",
+    dueDate: "2026-05-10",
+    priority: "High",
+    comments: "",
+    lastUpdate: "2026-03-20",
+    risk: "Medium",
+  },
+  {
+    task: "Formula and process lock",
+    department: "R&D / Formulation",
+    deliverable: "Final formula and process flow",
+    startMonth: 1,
+    endMonth: 4,
+    dependency: "None",
+    status: "In Progress",
+    owner: "R&D Manager",
+    dueDate: "2026-06-01",
+    priority: "Critical",
+    comments: "Pilot batch review ongoing.",
+    lastUpdate: "2026-03-24",
+    risk: "High",
+  },
+  {
+    task: "Method validation",
+    department: "Analytical Development / QC",
+    deliverable: "Validation protocols and reports",
+    startMonth: 3,
+    endMonth: 6,
+    dependency: "Analytical method readiness",
+    status: "Not Started",
+    owner: "QC Lead",
+    dueDate: "2026-08-05",
+    priority: "High",
+    comments: "",
+    lastUpdate: "2026-03-18",
+    risk: "Low",
+  },
+  {
+    task: "Batch manufacture for stability and BE",
+    department: "Manufacturing / CMC Operations",
+    deliverable: "Executed batch records and certificates",
+    startMonth: 3,
+    endMonth: 4,
+    dependency: "Formula and process lock",
+    status: "Under Review",
+    owner: "Production Manager",
+    dueDate: "2026-06-20",
+    priority: "Critical",
+    comments: "Equipment slot reserved.",
+    lastUpdate: "2026-03-25",
+    risk: "Medium",
+  },
+  {
+    task: "Bioanalysis and BE report",
+    department: "Clinical / BE Team",
+    deliverable: "Full BE report and statistical outputs",
+    startMonth: 6,
+    endMonth: 10,
+    dependency: "BE study execution",
+    status: "Blocked",
+    owner: "Clinical Manager",
+    dueDate: "2026-11-30",
+    priority: "Critical",
+    comments: "Pending CRO sample analysis timeline.",
+    lastUpdate: "2026-03-26",
+    risk: "High",
+  },
+  {
+    task: "Egypt labeling adaptation",
+    department: "Artwork / Packaging",
+    deliverable: "Carton, label, and PIL text",
+    startMonth: 4,
+    endMonth: 9,
+    dependency: "Medical review input",
+    status: "In Progress",
+    owner: "Artwork Coordinator",
+    dueDate: "2026-10-10",
+    priority: "Medium",
+    comments: "Arabic review in progress.",
+    lastUpdate: "2026-03-21",
+    risk: "Low",
+  },
+  {
+    task: "Final assembly and submission",
+    department: "Regulatory Affairs",
+    deliverable: "Final eCTD / submission file",
+    startMonth: 14,
+    endMonth: 16,
+    dependency: "Module completion and QA publishing",
+    status: "Not Started",
+    owner: "Submission Manager",
+    dueDate: "2027-05-15",
+    priority: "Critical",
+    comments: "",
+    lastUpdate: "2026-03-15",
+    risk: "Medium",
+  },
+];
+
+function safeId() {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function makeTask(t) {
+  return { id: safeId(), ...t };
+}
+
+function createProduct({
+  companyName,
+  name,
+  category,
+  market = "Egypt",
+  owner = "Regulatory Affairs",
+}) {
+  return {
+    id: safeId(),
+    companyName,
+    name,
+    category,
+    market,
+    owner,
+    createdAt: new Date().toISOString(),
+    tasks: DEFAULT_TASKS.map(makeTask),
+  };
+}
+
+function createInitialProducts() {
+  return [
+    createProduct({ companyName: "Hikma", name: "Pharma Product A", category: "Pharma" }),
+    createProduct({ companyName: "Hikma", name: "Pharma Product B", category: "Pharma" }),
+    createProduct({ companyName: "Jamjoom", name: "Supplement Product A", category: "Supplements" }),
+    createProduct({ companyName: "Eva", name: "Cosmo Product A", category: "Cosmo" }),
+  ];
+}
+
+function cloneProductWithNewName(sourceProduct, companyName, newName, forcedCategory) {
+  return {
+    ...sourceProduct,
+    id: safeId(),
+    companyName,
+    name: newName,
+    category: forcedCategory || sourceProduct.category,
+    createdAt: new Date().toISOString(),
+    tasks: sourceProduct.tasks.map((task) => ({ ...task, id: safeId() })),
+  };
+}
+
+function calcDuration(startMonth, endMonth) {
+  const s = Number(startMonth || 0);
+  const e = Number(endMonth || 0);
+  if (!s || !e || e < s) return 0;
+  return e - s + 1;
+}
+
+function isTaskActiveInMonth(task, monthIndex) {
+  return monthIndex + 1 >= Number(task.startMonth) && monthIndex + 1 <= Number(task.endMonth);
+}
+
+function riskColor(risk) {
+  if (risk === "High") return "text-red-600";
+  if (risk === "Medium") return "text-amber-600";
+  return "text-emerald-600";
+}
+
+function getProductProgress(product) {
+  const total = product.tasks.length;
+  const completed = product.tasks.filter((t) => t.status === "Completed").length;
+  return total ? Math.round((completed / total) * 100) : 0;
+}
+
+function getProductHealth(product) {
+  const blocked = product.tasks.filter((t) => t.status === "Blocked").length;
+  const critical = product.tasks.filter((t) => t.priority === "Critical").length;
+  const highRisk = product.tasks.filter((t) => t.risk === "High").length;
+  if (blocked > 0 || highRisk >= 2) return "At Risk";
+  if (critical > 0) return "Watch";
+  return "Healthy";
+}
+
+function getHealthStyle(health) {
+  if (health === "Healthy") return "bg-emerald-100 text-emerald-700 border-emerald-200";
+  if (health === "Watch") return "bg-amber-100 text-amber-700 border-amber-200";
+  return "bg-red-100 text-red-700 border-red-200";
+}
+
+function getStatusBreakdown(tasks) {
+  return {
+    completed: tasks.filter((t) => t.status === "Completed").length,
+    inProgress: tasks.filter((t) => t.status === "In Progress").length,
+    review: tasks.filter((t) => t.status === "Under Review").length,
+    blocked: tasks.filter((t) => t.status === "Blocked").length,
+    notStarted: tasks.filter((t) => t.status === "Not Started").length,
+  };
+}
+
+function loadProductsFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createInitialProducts();
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return createInitialProducts();
+    return parsed;
+  } catch (e2) {
+    return createInitialProducts();
+  }
+}
+
+ function ProductRegistrationTracker() {
+  const [currentPage, setCurrentPage] = _react.useState.call(void 0, "tracking");
+  const [products, setProducts] = _react.useState.call(void 0, []);
+  const [storageReady, setStorageReady] = _react.useState.call(void 0, false);
+
+  const [activeCategory, setActiveCategory] = _react.useState.call(void 0, "Pharma");
+  const [selectedProductId, setSelectedProductId] = _react.useState.call(void 0, null);
+
+  const [companyFilter, setCompanyFilter] = _react.useState.call(void 0, "All");
+  const [groupByCompany, setGroupByCompany] = _react.useState.call(void 0, true);
+
+  const [showRibbon, setShowRibbon] = _react.useState.call(void 0, true);
+  const [activeRibbonTab, setActiveRibbonTab] = _react.useState.call(void 0, "home");
+
+  const [productForm, setProductForm] = _react.useState.call(void 0, {
+    companyName: "",
+    name: "",
+    category: "Pharma",
+    market: "Egypt",
+    owner: "Regulatory Affairs",
+  });
+
+  const [copyForm, setCopyForm] = _react.useState.call(void 0, {
+    sourceProductId: "",
+    companyName: "",
+    newName: "",
+    category: "Pharma",
+  });
+
+  const [taskForm, setTaskForm] = _react.useState.call(void 0, {
+    task: "",
+    department: "Regulatory Affairs",
+    deliverable: "",
+    startMonth: 1,
+    endMonth: 1,
+    dependency: "None",
+    status: "Not Started",
+    owner: "",
+    dueDate: "",
+    priority: "Medium",
+    comments: "",
+    lastUpdate: "2026-03-27",
+    risk: "Low",
+  });
+
+  const [filters, setFilters] = _react.useState.call(void 0, {
+    search: "",
+    department: "All",
+    status: "All",
+    priority: "All",
+  });
+
+  const [saveState, setSaveState] = _react.useState.call(void 0, "saved");
+  const saveTimerRef = _react.useRef.call(void 0, null);
+  const firstPersistRef = _react.useRef.call(void 0, true);
+
+  _react.useEffect.call(void 0, () => {
+    try {
+      const loaded = loadProductsFromStorage();
+      setProducts(loaded);
+      setStorageReady(true);
+    } catch (e3) {
+      setProducts(createInitialProducts());
+      setStorageReady(true);
+    }
+  }, []);
+
+  _react.useEffect.call(void 0, () => {
+    if (!storageReady) return;
+
+    if (firstPersistRef.current) {
+      firstPersistRef.current = false;
+      setSaveState("saved");
+      return;
+    }
+
+    setSaveState("saving");
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+
+    saveTimerRef.current = setTimeout(() => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+        setSaveState("saved");
+      } catch (e4) {
+        setSaveState("error");
+      }
+    }, 500);
+
+    return () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    };
+  }, [products, storageReady]);
+
+  const companyOptions = _react.useMemo.call(void 0, () => {
+    const unique = Array.from(new Set(products.map((p) => p.companyName).filter(Boolean)));
+    return unique.sort((a, b) => a.localeCompare(b));
+  }, [products]);
+
+  const categoryProducts = _react.useMemo.call(void 0, () => {
+    return products.filter((p) => {
+      const categoryMatch = p.category === activeCategory;
+      const companyMatch = companyFilter === "All" || p.companyName === companyFilter;
+      return categoryMatch && companyMatch;
+    });
+  }, [products, activeCategory, companyFilter]);
+
+  const groupedCategoryProducts = _react.useMemo.call(void 0, () => {
+    const groups = categoryProducts.reduce((acc, product) => {
+      const key = product.companyName || "Unassigned Company";
+      if (!acc[key]) acc[key] = [];
+      acc[key].push(product);
+      return acc;
+    }, {});
+    return Object.entries(groups).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [categoryProducts]);
+
+  const selectedProduct =
+    categoryProducts.find((p) => p.id === selectedProductId) ||
+    products.find((p) => p.id === selectedProductId) ||
+    categoryProducts[0] ||
+    null;
+
+  const allProductOptions = _react.useMemo.call(void 0, 
+    () =>
+      products.map((p) => ({
+        id: p.id,
+        label: `${p.companyName} · ${p.name} · ${p.category}`,
+      })),
+    [products]
+  );
+
+  const visibleTasks = _react.useMemo.call(void 0, () => {
+    if (!selectedProduct) return [];
+    return selectedProduct.tasks.filter((t) => {
+      const q = filters.search.toLowerCase();
+      const matchesSearch =
+        !filters.search ||
+        t.task.toLowerCase().includes(q) ||
+        t.deliverable.toLowerCase().includes(q) ||
+        t.department.toLowerCase().includes(q) ||
+        t.owner.toLowerCase().includes(q) ||
+        t.comments.toLowerCase().includes(q);
+
+      const matchesDepartment = filters.department === "All" || t.department === filters.department;
+      const matchesStatus = filters.status === "All" || t.status === filters.status;
+      const matchesPriority = filters.priority === "All" || t.priority === filters.priority;
+
+      return matchesSearch && matchesDepartment && matchesStatus && matchesPriority;
+    });
+  }, [selectedProduct, filters]);
+
+  const dashboard = _react.useMemo.call(void 0, () => {
+    const tasks = _optionalChain([selectedProduct, 'optionalAccess', _2 => _2.tasks]) || [];
+    const total = tasks.length;
+    const completed = tasks.filter((t) => t.status === "Completed").length;
+    const inProgress = tasks.filter((t) => t.status === "In Progress").length;
+    const review = tasks.filter((t) => t.status === "Under Review").length;
+    const blocked = tasks.filter((t) => t.status === "Blocked").length;
+    const critical = tasks.filter((t) => t.priority === "Critical").length;
+    const highRisk = tasks.filter((t) => t.risk === "High").length;
+    const progress = total ? Math.round((completed / total) * 100) : 0;
+    return { total, completed, inProgress, review, blocked, critical, highRisk, progress };
+  }, [selectedProduct]);
+
+  const categoryKpis = _react.useMemo.call(void 0, () => {
+    return CATEGORIES.map((category) => {
+      const categoryItems = products.filter((p) => {
+        const categoryMatch = p.category === category;
+        const companyMatch = companyFilter === "All" || p.companyName === companyFilter;
+        return categoryMatch && companyMatch;
+      });
+
+      const totalProducts = categoryItems.length;
+      const allTasks = categoryItems.flatMap((p) => p.tasks);
+      const totalTasks = allTasks.length;
+      const completedTasks = allTasks.filter((t) => t.status === "Completed").length;
+      const inProgressTasks = allTasks.filter((t) => t.status === "In Progress").length;
+      const blockedTasks = allTasks.filter((t) => t.status === "Blocked").length;
+      const highRiskTasks = allTasks.filter((t) => t.risk === "High").length;
+      const averageProgress = totalProducts
+        ? Math.round(categoryItems.reduce((sum, p) => sum + getProductProgress(p), 0) / totalProducts)
+        : 0;
+      const healthyProducts = categoryItems.filter((p) => getProductHealth(p) === "Healthy").length;
+      const atRiskProducts = categoryItems.filter((p) => getProductHealth(p) === "At Risk").length;
+
+      return {
+        category,
+        totalProducts,
+        totalTasks,
+        completedTasks,
+        inProgressTasks,
+        blockedTasks,
+        highRiskTasks,
+        averageProgress,
+        healthyProducts,
+        atRiskProducts,
+      };
+    });
+  }, [products, companyFilter]);
+
+  const overallKpis = _react.useMemo.call(void 0, () => {
+    const filteredProducts = products.filter(
+      (p) => companyFilter === "All" || p.companyName === companyFilter
+    );
+    const allTasks = filteredProducts.flatMap((p) => p.tasks);
+    const totalProducts = filteredProducts.length;
+    const totalTasks = allTasks.length;
+    const completedTasks = allTasks.filter((t) => t.status === "Completed").length;
+    const blockedTasks = allTasks.filter((t) => t.status === "Blocked").length;
+    const inProgressTasks = allTasks.filter((t) => t.status === "In Progress").length;
+    const underReviewTasks = allTasks.filter((t) => t.status === "Under Review").length;
+    const notStartedTasks = allTasks.filter((t) => t.status === "Not Started").length;
+    const averageProgress = totalProducts
+      ? Math.round(filteredProducts.reduce((sum, p) => sum + getProductProgress(p), 0) / totalProducts)
+      : 0;
+
+    return {
+      totalProducts,
+      totalTasks,
+      completedTasks,
+      blockedTasks,
+      inProgressTasks,
+      underReviewTasks,
+      notStartedTasks,
+      averageProgress,
+    };
+  }, [products, companyFilter]);
+
+  const updateTask = _react.useCallback.call(void 0, 
+    (taskId, field, value) => {
+      if (!selectedProduct) return;
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id !== selectedProduct.id
+            ? p
+            : {
+                ...p,
+                tasks: p.tasks.map((t) => (t.id === taskId ? { ...t, [field]: value } : t)),
+              }
+        )
+      );
+    },
+    [selectedProduct]
+  );
+
+  const updateProductField = _react.useCallback.call(void 0, (productId, field, value) => {
+    setProducts((prev) => prev.map((p) => (p.id === productId ? { ...p, [field]: value } : p)));
+  }, []);
+
+  function addProduct() {
+    if (!productForm.name.trim() || !productForm.companyName.trim()) return;
+    const newProduct = createProduct({
+      companyName: productForm.companyName.trim(),
+      name: productForm.name.trim(),
+      category: productForm.category,
+      market: productForm.market,
+      owner: productForm.owner,
+    });
+
+    setProducts((prev) => [...prev, newProduct]);
+    setActiveCategory(productForm.category);
+    setCompanyFilter(productForm.companyName.trim());
+    setSelectedProductId(newProduct.id);
+    setCurrentPage("tracking");
+    setActiveRibbonTab("insert");
+    setProductForm((prev) => ({
+      ...prev,
+      companyName: "",
+      name: "",
+      market: "Egypt",
+      owner: "Regulatory Affairs",
+    }));
+  }
+
+  function copyProductToNew() {
+    if (!copyForm.sourceProductId || !copyForm.newName.trim() || !copyForm.companyName.trim()) return;
+    const sourceProduct = products.find((p) => p.id === copyForm.sourceProductId);
+    if (!sourceProduct) return;
+
+    const copiedProduct = cloneProductWithNewName(
+      sourceProduct,
+      copyForm.companyName.trim(),
+      copyForm.newName.trim(),
+      copyForm.category
+    );
+
+    setProducts((prev) => [...prev, copiedProduct]);
+    setActiveCategory(copiedProduct.category);
+    setCompanyFilter(copiedProduct.companyName);
+    setSelectedProductId(copiedProduct.id);
+    setCurrentPage("tracking");
+    setActiveRibbonTab("insert");
+    setCopyForm((prev) => ({
+      ...prev,
+      sourceProductId: "",
+      companyName: "",
+      newName: "",
+      category: copiedProduct.category,
+    }));
+  }
+
+  function removeProduct(productId) {
+    setProducts((prev) => prev.filter((p) => p.id !== productId));
+    if (selectedProductId === productId) setSelectedProductId(null);
+  }
+
+  function addTask() {
+    if (!selectedProduct || !taskForm.task.trim()) return;
+    const newTask = {
+      id: safeId(),
+      ...taskForm,
+      task: taskForm.task.trim(),
+      deliverable: taskForm.deliverable.trim(),
+      dependency: taskForm.dependency.trim() || "None",
+      owner: taskForm.owner.trim() || "Unassigned",
+      startMonth: Number(taskForm.startMonth),
+      endMonth: Number(taskForm.endMonth),
+      lastUpdate: taskForm.lastUpdate || "2026-03-27",
+    };
+
+    setProducts((prev) =>
+      prev.map((p) => (p.id !== selectedProduct.id ? p : { ...p, tasks: [...p.tasks, newTask] }))
+    );
+
+    setTaskForm({
+      task: "",
+      department: "Regulatory Affairs",
+      deliverable: "",
+      startMonth: 1,
+      endMonth: 1,
+      dependency: "None",
+      status: "Not Started",
+      owner: "",
+      dueDate: "",
+      priority: "Medium",
+      comments: "",
+      lastUpdate: "2026-03-27",
+      risk: "Low",
+    });
+  }
+
+  function deleteTask(taskId) {
+    if (!selectedProduct) return;
+    setProducts((prev) =>
+      prev.map((p) =>
+        p.id !== selectedProduct.id ? p : { ...p, tasks: p.tasks.filter((t) => t.id !== taskId) }
+      )
+    );
+  }
+
+  function exportCsv() {
+    if (!selectedProduct) return;
+    const headers = [
+      "Company Name",
+      "Product Name",
+      "Category",
+      "Market",
+      "Product Owner",
+      "Task",
+      "Department",
+      "Deliverable",
+      "Start Month",
+      "End Month",
+      "Duration",
+      "Dependency",
+      "Status",
+      "Task Owner",
+      "Due Date",
+      "Priority",
+      "Comments",
+      "Last Update",
+      "Risk",
+    ];
+
+    const rows = visibleTasks.map((t) => [
+      selectedProduct.companyName,
+      selectedProduct.name,
+      selectedProduct.category,
+      selectedProduct.market,
+      selectedProduct.owner,
+      t.task,
+      t.department,
+      t.deliverable,
+      t.startMonth,
+      t.endMonth,
+      calcDuration(t.startMonth, t.endMonth),
+      t.dependency,
+      t.status,
+      t.owner,
+      t.dueDate,
+      t.priority,
+      t.comments,
+      t.lastUpdate,
+      t.risk,
+    ]);
+
+    const csv = [headers, ...rows]
+      .map((row) => row.map((cell) => `"${String(_nullishCoalesce(cell, () => ( ""))).replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download =
+      `${selectedProduct.companyName}_${selectedProduct.name}`.replace(/\s+/g, "_") + "_tracker.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function resetAllData() {
+    const fresh = createInitialProducts();
+    setProducts(fresh);
+    setActiveCategory("Pharma");
+    setSelectedProductId(null);
+    setCompanyFilter("All");
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      setSaveState("saved");
+    } catch (e5) {
+      setSaveState("error");
+    }
+  }
+
+  function renderGroupedTowerRows() {
+    if (groupedCategoryProducts.length === 0) {
+      return (
+        _react2.default.createElement('tr', null
+          , _react2.default.createElement('td', { colSpan: 14, className: "px-4 py-12 text-center text-sm text-slate-500"    ,}, "No products available for the selected category and company filter."
+
+          )
+        )
+      );
+    }
+
+    return groupedCategoryProducts.flatMap(([company, companyProducts]) => {
+      const header = (
+        _react2.default.createElement('tr', { key: `group-${company}`, className: "bg-slate-200",}
+          , _react2.default.createElement('td', { colSpan: 14, className: "px-3 py-3" ,}
+            , _react2.default.createElement('div', { className: "flex items-center gap-2 font-semibold text-slate-900"    ,}
+              , _react2.default.createElement(_lucidereact.Layers3, { className: "h-4 w-4 text-slate-600"  ,} )
+              , company
+              , _react2.default.createElement('span', { className: "rounded-full bg-white px-2 py-1 text-xs text-slate-600"     ,}
+                , companyProducts.length, " product" , companyProducts.length > 1 ? "s" : ""
+              )
+            )
+          )
+        )
+      );
+
+      const rows = companyProducts.map((product, index) => {
+        const progress = getProductProgress(product);
+        const health = getProductHealth(product);
+        const breakdown = getStatusBreakdown(product.tasks);
+
+        return (
+          _react2.default.createElement('tr', {
+            key: product.id,
+            className: `${
+              _optionalChain([selectedProduct, 'optionalAccess', _3 => _3.id]) === product.id
+                ? "bg-blue-50"
+                : index % 2 === 0
+                ? "bg-white"
+                : "bg-slate-50"
+            }`,}
+
+            , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+              , _react2.default.createElement('input', {
+                className: "w-36 rounded-md border border-slate-300 px-2 py-1.5 text-xs font-medium text-slate-800 outline-none focus:border-blue-500"          ,
+                value: product.companyName,
+                onChange: (e) => updateProductField(product.id, "companyName", e.target.value),}
+              )
+            )
+            , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+              , _react2.default.createElement('input', {
+                className: "w-44 rounded-md border border-slate-300 px-2 py-1.5 text-xs font-medium text-slate-800 outline-none focus:border-blue-500"          ,
+                value: product.name,
+                onChange: (e) => updateProductField(product.id, "name", e.target.value),}
+              )
+            )
+            , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+              , _react2.default.createElement('select', {
+                className: "w-28 rounded-md border border-slate-300 px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-500"         ,
+                value: product.category,
+                onChange: (e) => updateProductField(product.id, "category", e.target.value),}
+
+                , CATEGORIES.map((cat) => (
+                  _react2.default.createElement('option', { key: cat, value: cat,}
+                    , cat
+                  )
+                ))
+              )
+            )
+            , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+              , _react2.default.createElement('input', {
+                className: "w-24 rounded-md border border-slate-300 px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-500"         ,
+                value: product.market,
+                onChange: (e) => updateProductField(product.id, "market", e.target.value),}
+              )
+            )
+            , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+              , _react2.default.createElement('input', {
+                className: "w-36 rounded-md border border-slate-300 px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-500"         ,
+                value: product.owner,
+                onChange: (e) => updateProductField(product.id, "owner", e.target.value),}
+              )
+            )
+            , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+              , _react2.default.createElement('div', { className: "min-w-28",}
+                , _react2.default.createElement('div', { className: "mb-1 flex justify-between text-[11px] text-slate-600"    ,}
+                  , _react2.default.createElement('span', null, progress, "%")
+                )
+                , _react2.default.createElement('div', { className: "h-1.5 rounded-full bg-slate-200"  ,}
+                  , _react2.default.createElement('div', { className: "h-1.5 rounded-full bg-blue-600"  , style: { width: `${progress}%` },} )
+                )
+              )
+            )
+            , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+              , _react2.default.createElement('span', { className: `rounded-full border px-2 py-1 text-[11px] font-semibold ${getHealthStyle(health)}`,}
+                , health
+              )
+            )
+            , _react2.default.createElement('td', { className: "px-3 py-3 text-xs text-slate-700"   ,}, product.tasks.length)
+            , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-red-600"    ,}, breakdown.blocked)
+            , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-emerald-600"    ,}, breakdown.completed)
+            , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-blue-600"    ,}, breakdown.inProgress)
+            , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-amber-600"    ,}, breakdown.review)
+            , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-slate-600"    ,}, breakdown.notStarted)
+            , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+              , _react2.default.createElement('div', { className: "flex gap-2" ,}
+                , _react2.default.createElement('button', {
+                  onClick: () => {
+                    setActiveCategory(product.category);
+                    setCompanyFilter(product.companyName);
+                    setSelectedProductId(product.id);
+                    setCurrentPage("tracking");
+                  },
+                  className: "rounded-md bg-blue-50 px-2.5 py-1.5 text-[11px] font-medium text-blue-700 hover:bg-blue-100"       ,}
+, "Open"
+
+                )
+                , _react2.default.createElement('button', {
+                  onClick: () => removeProduct(product.id),
+                  className: "rounded-md bg-red-50 p-1.5 text-red-700 hover:bg-red-100"    ,}
+
+                  , _react2.default.createElement(_lucidereact.Trash2, { className: "h-3.5 w-3.5" ,} )
+                )
+              )
+            )
+          )
+        );
+      });
+
+      return [header, ...rows];
+    });
+  }
+
+  function renderFlatTowerRows() {
+    if (categoryProducts.length === 0) {
+      return (
+        _react2.default.createElement('tr', null
+          , _react2.default.createElement('td', { colSpan: 14, className: "px-4 py-12 text-center text-sm text-slate-500"    ,}, "No products available for the selected category and company filter."
+
+          )
+        )
+      );
+    }
+
+    return categoryProducts.map((product, index) => {
+      const progress = getProductProgress(product);
+      const health = getProductHealth(product);
+      const breakdown = getStatusBreakdown(product.tasks);
+
+      return (
+        _react2.default.createElement('tr', {
+          key: product.id,
+          className: `${
+            _optionalChain([selectedProduct, 'optionalAccess', _4 => _4.id]) === product.id ? "bg-blue-50" : index % 2 === 0 ? "bg-white" : "bg-slate-50"
+          }`,}
+
+          , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+            , _react2.default.createElement('input', {
+              className: "w-36 rounded-md border border-slate-300 px-2 py-1.5 text-xs font-medium text-slate-800 outline-none focus:border-blue-500"          ,
+              value: product.companyName,
+              onChange: (e) => updateProductField(product.id, "companyName", e.target.value),}
+            )
+          )
+          , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+            , _react2.default.createElement('input', {
+              className: "w-44 rounded-md border border-slate-300 px-2 py-1.5 text-xs font-medium text-slate-800 outline-none focus:border-blue-500"          ,
+              value: product.name,
+              onChange: (e) => updateProductField(product.id, "name", e.target.value),}
+            )
+          )
+          , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+            , _react2.default.createElement('select', {
+              className: "w-28 rounded-md border border-slate-300 px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-500"         ,
+              value: product.category,
+              onChange: (e) => updateProductField(product.id, "category", e.target.value),}
+
+              , CATEGORIES.map((cat) => (
+                _react2.default.createElement('option', { key: cat, value: cat,}
+                  , cat
+                )
+              ))
+            )
+          )
+          , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+            , _react2.default.createElement('input', {
+              className: "w-24 rounded-md border border-slate-300 px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-500"         ,
+              value: product.market,
+              onChange: (e) => updateProductField(product.id, "market", e.target.value),}
+            )
+          )
+          , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+            , _react2.default.createElement('input', {
+              className: "w-36 rounded-md border border-slate-300 px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-500"         ,
+              value: product.owner,
+              onChange: (e) => updateProductField(product.id, "owner", e.target.value),}
+            )
+          )
+          , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+            , _react2.default.createElement('div', { className: "min-w-28",}
+              , _react2.default.createElement('div', { className: "mb-1 flex justify-between text-[11px] text-slate-600"    ,}
+                , _react2.default.createElement('span', null, progress, "%")
+              )
+              , _react2.default.createElement('div', { className: "h-1.5 rounded-full bg-slate-200"  ,}
+                , _react2.default.createElement('div', { className: "h-1.5 rounded-full bg-blue-600"  , style: { width: `${progress}%` },} )
+              )
+            )
+          )
+          , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+            , _react2.default.createElement('span', { className: `rounded-full border px-2 py-1 text-[11px] font-semibold ${getHealthStyle(health)}`,}
+              , health
+            )
+          )
+          , _react2.default.createElement('td', { className: "px-3 py-3 text-xs text-slate-700"   ,}, product.tasks.length)
+          , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-red-600"    ,}, breakdown.blocked)
+          , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-emerald-600"    ,}, breakdown.completed)
+          , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-blue-600"    ,}, breakdown.inProgress)
+          , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-amber-600"    ,}, breakdown.review)
+          , _react2.default.createElement('td', { className: "px-3 py-3 text-xs font-semibold text-slate-600"    ,}, breakdown.notStarted)
+          , _react2.default.createElement('td', { className: "px-3 py-3" ,}
+            , _react2.default.createElement('div', { className: "flex gap-2" ,}
+              , _react2.default.createElement('button', {
+                onClick: () => {
+                  setActiveCategory(product.category);
+                  setCompanyFilter(product.companyName);
+                  setSelectedProductId(product.id);
+                  setCurrentPage("tracking");
+                },
+                className: "rounded-md bg-blue-50 px-2.5 py-1.5 text-[11px] font-medium text-blue-700 hover:bg-blue-100"       ,}
+, "Open"
+
+              )
+              , _react2.default.createElement('button', {
+                onClick: () => removeProduct(product.id),
+                className: "rounded-md bg-red-50 p-1.5 text-red-700 hover:bg-red-100"    ,}
+
+                , _react2.default.createElement(_lucidereact.Trash2, { className: "h-3.5 w-3.5" ,} )
+              )
+            )
+          )
+        )
+      );
+    });
+  }
+
+  function renderTopControls() {
+    return (
+      _react2.default.createElement('div', { className: "mb-3 rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200"      ,}
+        , _react2.default.createElement('div', { className: "mb-2 flex flex-wrap items-center justify-between gap-3"     ,}
+          , _react2.default.createElement('div', { className: "flex flex-wrap items-center gap-2"   ,}
+            , CATEGORIES.map((category) => (
+              _react2.default.createElement('button', {
+                key: category,
+                onClick: () => {
+                  setActiveCategory(category);
+                  setSelectedProductId(null);
+                  setProductForm((prev) => ({ ...prev, category }));
+                  setCopyForm((prev) => ({ ...prev, category }));
+                },
+                className: `rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  activeCategory === category ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`,}
+
+                , _react2.default.createElement('span', { className: "flex items-center gap-1.5"  ,}
+                  , _react2.default.createElement(_lucidereact.Tags, { className: "h-3.5 w-3.5" ,} )
+                  , category
+                )
+              )
+            ))
+          )
+
+          , _react2.default.createElement(SaveIndicator, { state: saveState, compact: true,} )
+        )
+
+        , _react2.default.createElement('div', { className: "grid grid-cols-1 gap-3 md:grid-cols-3"   ,}
+          , _react2.default.createElement('div', null
+            , _react2.default.createElement('label', { className: "mb-1 block text-[11px] font-medium text-slate-500"    ,}, "Company Filter" )
+            , _react2.default.createElement('select', {
+              className: "w-full rounded-lg border border-slate-300 px-3 py-2 text-xs outline-none focus:border-blue-500"        ,
+              value: companyFilter,
+              onChange: (e) => {
+                setCompanyFilter(e.target.value);
+                setSelectedProductId(null);
+              },}
+
+              , _react2.default.createElement('option', { value: "All",}, "All Companies" )
+              , companyOptions.map((company) => (
+                _react2.default.createElement('option', { key: company, value: company,}
+                  , company
+                )
+              ))
+            )
+          )
+
+          , _react2.default.createElement('div', { className: "flex items-end" ,}
+            , _react2.default.createElement('label', { className: "flex w-full items-center justify-between rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700"           ,}
+              , _react2.default.createElement('span', { className: "flex items-center gap-1.5"  ,}
+                , _react2.default.createElement(_lucidereact.Layers3, { className: "h-3.5 w-3.5 text-slate-500"  ,} ), "Group Tower by Company"
+
+              )
+              , _react2.default.createElement('input', {
+                type: "checkbox",
+                className: "h-4 w-4" ,
+                checked: groupByCompany,
+                onChange: (e) => setGroupByCompany(e.target.checked),}
+              )
+            )
+          )
+
+          , _react2.default.createElement('div', { className: "flex items-end" ,}
+            , _react2.default.createElement('button', {
+              onClick: resetAllData,
+              className: "flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800"            ,}
+
+              , _react2.default.createElement(_lucidereact.Database, { className: "h-3.5 w-3.5" ,} ), "Reset Demo Data"
+
+            )
+          )
+        )
+      )
+    );
+  }
+
+  function renderThinRibbonCommandLine() {
+    if (activeRibbonTab === "file") {
+      return (
+        _react2.default.createElement('div', { className: "flex min-w-max flex-wrap items-center gap-1.5 text-[11px]"     ,}
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.Download, { className: "h-3.5 w-3.5" ,} ), label: "Export CSV" , onClick: exportCsv, disabled: !selectedProduct,} )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.RefreshCw, { className: "h-3.5 w-3.5" ,} ), label: "Reset Demo" , onClick: resetAllData,} )
+          , _react2.default.createElement(ThinCommandDivider, null )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.PanelsTopLeft, { className: "h-3.5 w-3.5" ,} ), label: "Tower", onClick: () => setCurrentPage("tower"),} )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.BarChart3, { className: "h-3.5 w-3.5" ,} ), label: "KPIs", onClick: () => setCurrentPage("kpis"),} )
+        )
+      );
+    }
+
+    if (activeRibbonTab === "home") {
+      return (
+        _react2.default.createElement('div', { className: "flex min-w-max flex-wrap items-center gap-1.5 text-[11px]"     ,}
+          , _react2.default.createElement(ThinLabel, null, "Category")
+          , _react2.default.createElement(ThinSelect, {
+            value: activeCategory,
+            onChange: (e) => {
+              setActiveCategory(e.target.value);
+              setSelectedProductId(null);
+              setProductForm((prev) => ({ ...prev, category: e.target.value }));
+              setCopyForm((prev) => ({ ...prev, category: e.target.value }));
+            },}
+
+            , CATEGORIES.map((cat) => (
+              _react2.default.createElement('option', { key: cat, value: cat,}
+                , cat
+              )
+            ))
+          )
+
+          , _react2.default.createElement(ThinLabel, null, "Company")
+          , _react2.default.createElement(ThinSelect, {
+            value: companyFilter,
+            onChange: (e) => {
+              setCompanyFilter(e.target.value);
+              setSelectedProductId(null);
+            },}
+
+            , _react2.default.createElement('option', { value: "All",}, "All Companies" )
+            , companyOptions.map((company) => (
+              _react2.default.createElement('option', { key: company, value: company,}
+                , company
+              )
+            ))
+          )
+
+          , _react2.default.createElement(ThinLabel, null, "Product")
+          , _react2.default.createElement(ThinSelect, { value: _optionalChain([selectedProduct, 'optionalAccess', _5 => _5.id]) || "", onChange: (e) => setSelectedProductId(e.target.value),}
+            , _react2.default.createElement('option', { value: "",}, "Select product" )
+            , categoryProducts.map((product) => (
+              _react2.default.createElement('option', { key: product.id, value: product.id,}
+                , product.companyName, " · "  , product.name
+              )
+            ))
+          )
+
+          , _react2.default.createElement(ThinCommandDivider, null )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.Search, { className: "h-3.5 w-3.5" ,} ), label: "Find", onClick: () => setActiveRibbonTab("filters"),} )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.Filter, { className: "h-3.5 w-3.5" ,} ), label: "Filters", onClick: () => setActiveRibbonTab("filters"),} )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.Download, { className: "h-3.5 w-3.5" ,} ), label: "Export", onClick: exportCsv, disabled: !selectedProduct,} )
+        )
+      );
+    }
+
+    if (activeRibbonTab === "insert") {
+      return (
+        _react2.default.createElement('div', { className: "flex min-w-max flex-wrap items-center gap-1.5 text-[11px]"     ,}
+          , _react2.default.createElement('input', {
+            className: "h-7 w-32 rounded-md border border-slate-300 px-2 text-[11px] outline-none focus:border-blue-500"        ,
+            placeholder: "Company",
+            value: productForm.companyName,
+            onChange: (e) => setProductForm((prev) => ({ ...prev, companyName: e.target.value })),}
+          )
+          , _react2.default.createElement('input', {
+            className: "h-7 w-36 rounded-md border border-slate-300 px-2 text-[11px] outline-none focus:border-blue-500"        ,
+            placeholder: "Product",
+            value: productForm.name,
+            onChange: (e) => setProductForm((prev) => ({ ...prev, name: e.target.value })),}
+          )
+          , _react2.default.createElement(ThinSelect, {
+            value: productForm.category,
+            onChange: (e) => setProductForm((prev) => ({ ...prev, category: e.target.value })),}
+
+            , CATEGORIES.map((cat) => (
+              _react2.default.createElement('option', { key: cat, value: cat,}
+                , cat
+              )
+            ))
+          )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.FilePlus2, { className: "h-3.5 w-3.5" ,} ), label: "New Product" , onClick: addProduct,} )
+
+          , _react2.default.createElement(ThinCommandDivider, null )
+
+          , _react2.default.createElement('select', {
+            className: "h-7 w-48 rounded-md border border-slate-300 px-2 text-[11px] outline-none focus:border-blue-500"        ,
+            value: copyForm.sourceProductId,
+            onChange: (e) => setCopyForm((prev) => ({ ...prev, sourceProductId: e.target.value })),}
+
+            , _react2.default.createElement('option', { value: "",}, "Source product" )
+            , allProductOptions.map((option) => (
+              _react2.default.createElement('option', { key: option.id, value: option.id,}
+                , option.label
+              )
+            ))
+          )
+          , _react2.default.createElement('input', {
+            className: "h-7 w-36 rounded-md border border-slate-300 px-2 text-[11px] outline-none focus:border-blue-500"        ,
+            placeholder: "Copy to company"  ,
+            value: copyForm.companyName,
+            onChange: (e) => setCopyForm((prev) => ({ ...prev, companyName: e.target.value })),}
+          )
+          , _react2.default.createElement('input', {
+            className: "h-7 w-36 rounded-md border border-slate-300 px-2 text-[11px] outline-none focus:border-blue-500"        ,
+            placeholder: "New copy name"  ,
+            value: copyForm.newName,
+            onChange: (e) => setCopyForm((prev) => ({ ...prev, newName: e.target.value })),}
+          )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.Files, { className: "h-3.5 w-3.5" ,} ), label: "Copy Product" , onClick: copyProductToNew,} )
+
+          , _react2.default.createElement(ThinCommandDivider, null )
+
+          , _react2.default.createElement('input', {
+            className: "h-7 w-44 rounded-md border border-slate-300 px-2 text-[11px] outline-none focus:border-blue-500"        ,
+            placeholder: "Quick task" ,
+            value: taskForm.task,
+            onChange: (e) => setTaskForm((prev) => ({ ...prev, task: e.target.value })),}
+          )
+          , _react2.default.createElement(ThinSelect, {
+            value: taskForm.department,
+            onChange: (e) => setTaskForm((prev) => ({ ...prev, department: e.target.value })),}
+
+            , DEPARTMENTS.map((dept) => (
+              _react2.default.createElement('option', { key: dept, value: dept,}
+                , dept
+              )
+            ))
+          )
+          , _react2.default.createElement('input', {
+            className: "h-7 w-24 rounded-md border border-slate-300 px-2 text-[11px] outline-none focus:border-blue-500"        ,
+            placeholder: "Owner",
+            value: taskForm.owner,
+            onChange: (e) => setTaskForm((prev) => ({ ...prev, owner: e.target.value })),}
+          )
+          , _react2.default.createElement(ThinCommandButton, {
+            icon: _react2.default.createElement(_lucidereact.ListChecks, { className: "h-3.5 w-3.5" ,} ),
+            label: "Add Task" ,
+            onClick: addTask,
+            disabled: !selectedProduct,}
+          )
+        )
+      );
+    }
+
+    if (activeRibbonTab === "filters") {
+      return (
+        _react2.default.createElement('div', { className: "flex min-w-max flex-wrap items-center gap-1.5 text-[11px]"     ,}
+          , _react2.default.createElement('div', { className: "relative",}
+            , _react2.default.createElement(_lucidereact.Search, { className: "pointer-events-none absolute left-2 top-1.5 h-3.5 w-3.5 text-slate-400"      ,} )
+            , _react2.default.createElement('input', {
+              className: "h-7 w-56 rounded-md border border-slate-300 py-1 pl-7 pr-2 text-[11px] outline-none focus:border-blue-500"          ,
+              placeholder: "Search tasks, owner, comments"   ,
+              value: filters.search,
+              onChange: (e) => setFilters((prev) => ({ ...prev, search: e.target.value })),}
+            )
+          )
+
+          , _react2.default.createElement(ThinSelect, {
+            value: filters.department,
+            onChange: (e) => setFilters((prev) => ({ ...prev, department: e.target.value })),}
+
+            , _react2.default.createElement('option', { value: "All",}, "All Departments" )
+            , DEPARTMENTS.map((dept) => (
+              _react2.default.createElement('option', { key: dept, value: dept,}
+                , dept
+              )
+            ))
+          )
+
+          , _react2.default.createElement(ThinSelect, {
+            value: filters.status,
+            onChange: (e) => setFilters((prev) => ({ ...prev, status: e.target.value })),}
+
+            , _react2.default.createElement('option', { value: "All",}, "All Statuses" )
+            , STATUS_OPTIONS.map((status) => (
+              _react2.default.createElement('option', { key: status, value: status,}
+                , status
+              )
+            ))
+          )
+
+          , _react2.default.createElement(ThinSelect, {
+            value: filters.priority,
+            onChange: (e) => setFilters((prev) => ({ ...prev, priority: e.target.value })),}
+
+            , _react2.default.createElement('option', { value: "All",}, "All Priorities" )
+            , PRIORITY_OPTIONS.map((priority) => (
+              _react2.default.createElement('option', { key: priority, value: priority,}
+                , priority
+              )
+            ))
+          )
+
+          , _react2.default.createElement(ThinCommandButton, {
+            icon: _react2.default.createElement(_lucidereact.Filter, { className: "h-3.5 w-3.5" ,} ),
+            label: "Clear",
+            onClick: () =>
+              setFilters({
+                search: "",
+                department: "All",
+                status: "All",
+                priority: "All",
+              })
+            ,}
+          )
+
+          , _react2.default.createElement(ThinCommandDivider, null )
+
+          , _react2.default.createElement(ThinInfoPill, { label: "Visible", value: visibleTasks.length,} )
+          , _react2.default.createElement(ThinInfoPill, { label: "Blocked", value: dashboard.blocked,} )
+          , _react2.default.createElement(ThinInfoPill, { label: "Progress", value: `${dashboard.progress}%`,} )
+        )
+      );
+    }
+
+    if (activeRibbonTab === "view") {
+      return (
+        _react2.default.createElement('div', { className: "flex min-w-max flex-wrap items-center gap-1.5 text-[11px]"     ,}
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.ClipboardList, { className: "h-3.5 w-3.5" ,} ), label: "Tracking", onClick: () => setCurrentPage("tracking"),} )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.PanelsTopLeft, { className: "h-3.5 w-3.5" ,} ), label: "Tower", onClick: () => setCurrentPage("tower"),} )
+          , _react2.default.createElement(ThinCommandButton, { icon: _react2.default.createElement(_lucidereact.BarChart3, { className: "h-3.5 w-3.5" ,} ), label: "KPIs", onClick: () => setCurrentPage("kpis"),} )
+          , _react2.default.createElement(ThinCommandDivider, null )
+          , _react2.default.createElement(ThinCommandButton, {
+            icon: _react2.default.createElement(_lucidereact.TableProperties, { className: "h-3.5 w-3.5" ,} ),
+            label: groupByCompany ? "Grouped" : "Flat",
+            onClick: () => setGroupByCompany((prev) => !prev),}
+          )
+          , _react2.default.createElement(ThinCommandButton, {
+            icon: _react2.default.createElement(_lucidereact.PanelTop, { className: "h-3.5 w-3.5" ,} ),
+            label: showRibbon ? "Collapse" : "Expand",
+            onClick: () => setShowRibbon((prev) => !prev),}
+          )
+          , selectedProduct && (
+            _react2.default.createElement(_react2.default.Fragment, null
+              , _react2.default.createElement(ThinCommandDivider, null )
+              , _react2.default.createElement(ThinInfoPill, { label: "Product", value: selectedProduct.name, wide: true,} )
+              , _react2.default.createElement(ThinInfoPill, { label: "Health", value: getProductHealth(selectedProduct),} )
+            )
+          )
+        )
+      );
+    }
+
+    return null;
+  }
+
+  function renderOfficeStyleRibbon() {
+    return (
+      _react2.default.createElement('div', { className: "sticky top-0 z-40 mb-3 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200"         ,}
+        , _react2.default.createElement('div', { className: "border-b border-slate-200 bg-slate-50 px-2 py-1.5"    ,}
+          , _react2.default.createElement('div', { className: "flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between"     ,}
+            , _react2.default.createElement('div', { className: "flex flex-wrap items-center gap-1"   ,}
+              , _react2.default.createElement(RibbonTabThin, {
+                active: activeRibbonTab === "file",
+                label: "File",
+                onClick: () => setActiveRibbonTab("file"),
+                file: true,}
+              )
+              , _react2.default.createElement(RibbonTabThin, { active: activeRibbonTab === "home", label: "Home", onClick: () => setActiveRibbonTab("home"),} )
+              , _react2.default.createElement(RibbonTabThin, { active: activeRibbonTab === "insert", label: "Insert", onClick: () => setActiveRibbonTab("insert"),} )
+              , _react2.default.createElement(RibbonTabThin, { active: activeRibbonTab === "filters", label: "Filters", onClick: () => setActiveRibbonTab("filters"),} )
+              , _react2.default.createElement(RibbonTabThin, { active: activeRibbonTab === "view", label: "View", onClick: () => setActiveRibbonTab("view"),} )
+            )
+
+            , _react2.default.createElement('div', { className: "flex flex-wrap items-center gap-2"   ,}
+              , _react2.default.createElement(SaveIndicator, { state: saveState, compact: true,} )
+              , _react2.default.createElement('button', {
+                onClick: () => setShowRibbon((prev) => !prev),
+                className: "flex items-center gap-1 rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-200"          ,}
+
+                , showRibbon ? _react2.default.createElement(_lucidereact.ChevronUp, { className: "h-3.5 w-3.5" ,} ) : _react2.default.createElement(_lucidereact.ChevronDown, { className: "h-3.5 w-3.5" ,} )
+                , showRibbon ? "Hide" : "Show"
+              )
+            )
+          )
+        )
+
+        , showRibbon && (
+          _react2.default.createElement('div', { className: "overflow-x-auto px-2 py-1.5"  ,}
+            , renderThinRibbonCommandLine()
+          )
+        )
+      )
+    );
+  }
+
+  function renderTowerPage() {
+    return (
+      _react2.default.createElement(_react2.default.Fragment, null
+        , renderTopControls()
+        , _react2.default.createElement('div', { className: "rounded-xl bg-white shadow-sm ring-1 ring-slate-200"    ,}
+          , _react2.default.createElement('div', { className: "border-b border-slate-200 px-4 py-3"   ,}
+            , _react2.default.createElement('h2', { className: "text-base font-semibold text-slate-900"  ,}, "Tower View" )
+            , _react2.default.createElement('p', { className: "text-xs text-slate-500" ,}, "High-level portfolio overview without scheduling details."     )
+          )
+
+          , _react2.default.createElement('div', { className: "overflow-auto",}
+            , _react2.default.createElement('table', { className: "min-w-full text-xs" ,}
+              , _react2.default.createElement('thead', null
+                , _react2.default.createElement('tr', { className: "border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase text-slate-500"      ,}
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Company Name" )
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Product Name" )
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Category")
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Market")
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Owner")
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Progress")
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Health")
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Total Tasks" )
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Blocked")
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Completed")
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "In Progress" )
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Under Review" )
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Not Started" )
+                  , _react2.default.createElement('th', { className: "px-3 py-3" ,}, "Actions")
+                )
+              )
+              , _react2.default.createElement('tbody', null, groupByCompany ? renderGroupedTowerRows() : renderFlatTowerRows())
+            )
+          )
+        )
+      )
+    );
+  }
+
+  function renderKpiPage() {
+    return (
+      _react2.default.createElement(_react2.default.Fragment, null
+        , renderTopControls()
+
+        , _react2.default.createElement('div', { className: "mb-3 grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8"     ,}
+          , _react2.default.createElement(StatTile, { label: "Products", value: overallKpis.totalProducts, tone: "slate", compact: true,} )
+          , _react2.default.createElement(StatTile, { label: "Tasks", value: overallKpis.totalTasks, tone: "slate", compact: true,} )
+          , _react2.default.createElement(StatTile, { label: "Completed", value: overallKpis.completedTasks, tone: "emerald", compact: true,} )
+          , _react2.default.createElement(StatTile, { label: "In Progress" , value: overallKpis.inProgressTasks, tone: "blue", compact: true,} )
+          , _react2.default.createElement(StatTile, { label: "Review", value: overallKpis.underReviewTasks, tone: "amber", compact: true,} )
+          , _react2.default.createElement(StatTile, { label: "Blocked", value: overallKpis.blockedTasks, tone: "red", compact: true,} )
+          , _react2.default.createElement(StatTile, { label: "Not Started" , value: overallKpis.notStartedTasks, tone: "orange", compact: true,} )
+          , _react2.default.createElement(StatTile, { label: "Avg Progress" , value: `${overallKpis.averageProgress}%`, tone: "indigo", compact: true,} )
+        )
+
+        , _react2.default.createElement('div', { className: "rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200"     ,}
+          , _react2.default.createElement('div', { className: "mb-3 flex items-center gap-2"   ,}
+            , _react2.default.createElement(_lucidereact.BarChart3, { className: "h-4 w-4 text-slate-600"  ,} )
+            , _react2.default.createElement('h2', { className: "text-base font-semibold text-slate-900"  ,}, "KPIs by Category"  )
+          )
+
+          , _react2.default.createElement('div', { className: "grid grid-cols-1 gap-3 xl:grid-cols-3"   ,}
+            , categoryKpis.map((kpi) => (
+              _react2.default.createElement('div', { key: kpi.category, className: "rounded-xl border border-slate-200 bg-slate-50 p-3"    ,}
+                , _react2.default.createElement('div', { className: "mb-3 flex items-center justify-between"   ,}
+                  , _react2.default.createElement('div', null
+                    , _react2.default.createElement('div', { className: "text-base font-semibold text-slate-900"  ,}, kpi.category)
+                    , _react2.default.createElement('div', { className: "text-[11px] text-slate-500" ,}, "Registration KPI summary "
+                         , companyFilter !== "All" ? `for ${companyFilter}` : ""
+                    )
+                  )
+                  , _react2.default.createElement('span', { className: "rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-semibold text-white"      ,}
+                    , kpi.totalProducts, " Products"
+                  )
+                )
+
+                , _react2.default.createElement('div', { className: "grid grid-cols-2 gap-2"  ,}
+                  , _react2.default.createElement(MiniKpi, { label: "Avg Progress" , value: `${kpi.averageProgress}%`, tone: "indigo",} )
+                  , _react2.default.createElement(MiniKpi, { label: "Total Tasks" , value: kpi.totalTasks, tone: "slate",} )
+                  , _react2.default.createElement(MiniKpi, { label: "Completed", value: kpi.completedTasks, tone: "emerald",} )
+                  , _react2.default.createElement(MiniKpi, { label: "In Progress" , value: kpi.inProgressTasks, tone: "blue",} )
+                  , _react2.default.createElement(MiniKpi, { label: "Blocked", value: kpi.blockedTasks, tone: "red",} )
+                  , _react2.default.createElement(MiniKpi, { label: "High Risk" , value: kpi.highRiskTasks, tone: "orange",} )
+                  , _react2.default.createElement(MiniKpi, { label: "Healthy", value: kpi.healthyProducts, tone: "emerald",} )
+                  , _react2.default.createElement(MiniKpi, { label: "At Risk" , value: kpi.atRiskProducts, tone: "red",} )
+                )
+              )
+            ))
+          )
+        )
+      )
+    );
+  }
+
+  function renderTrackingPage() {
+    return (
+      _react2.default.createElement(_react2.default.Fragment, null
+        , _react2.default.createElement('div', { className: "mb-3 rounded-xl bg-white shadow-sm ring-1 ring-slate-200"     ,}
+          , _react2.default.createElement('div', { className: "border-b border-slate-200 px-4 py-3"   ,}
+            , _react2.default.createElement('div', { className: "flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between"     ,}
+              , _react2.default.createElement('div', null
+                , _react2.default.createElement('h2', { className: "text-base font-semibold text-slate-900"  ,}, "Product Tracking" )
+                , _react2.default.createElement('p', { className: "text-xs text-slate-500" ,}, "Thin single-line Microsoft Office style ribbon with File tab."
+
+                )
+              )
+              , _react2.default.createElement('div', { className: "flex flex-wrap items-center gap-2"   ,}
+                , _react2.default.createElement(SaveIndicator, { state: saveState, compact: true,} )
+              )
+            )
+          )
+
+          , selectedProduct ? (
+            _react2.default.createElement('div', { className: "p-4",}
+              , _react2.default.createElement('div', { className: "mb-3 grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8"     ,}
+                , _react2.default.createElement(StatTile, { label: "Tasks", value: dashboard.total, tone: "slate", compact: true,} )
+                , _react2.default.createElement(StatTile, { label: "Completed", value: dashboard.completed, tone: "emerald", compact: true,} )
+                , _react2.default.createElement(StatTile, { label: "In Progress" , value: dashboard.inProgress, tone: "blue", compact: true,} )
+                , _react2.default.createElement(StatTile, { label: "Review", value: dashboard.review, tone: "amber", compact: true,} )
+                , _react2.default.createElement(StatTile, { label: "Blocked", value: dashboard.blocked, tone: "red", compact: true,} )
+                , _react2.default.createElement(StatTile, { label: "Critical", value: dashboard.critical, tone: "orange", compact: true,} )
+                , _react2.default.createElement(StatTile, { label: "High Risk" , value: dashboard.highRisk, tone: "red", compact: true,} )
+                , _react2.default.createElement(StatTile, { label: "Progress", value: `${dashboard.progress}%`, tone: "indigo", compact: true,} )
+              )
+
+              , _react2.default.createElement('div', { className: "overflow-auto",}
+                , _react2.default.createElement('table', { className: "min-w-max border-separate border-spacing-0 text-xs"   ,}
+                  , _react2.default.createElement('thead', { className: "sticky top-0 z-30"  ,}
+                    , _react2.default.createElement('tr', null
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Company")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Product")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Task")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Department")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Owner")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Status")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Priority")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Risk")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Due")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Start")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "End")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Dur.")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Dependency")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Comments")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Update")
+                      , _react2.default.createElement('th', { className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-left text-[11px] font-semibold uppercase text-slate-600"         ,}, "Del")
+                      , MONTHS.map((month) => (
+                        _react2.default.createElement('th', {
+                          key: month,
+                          className: "border-b border-slate-200 bg-slate-50 px-2 py-2 text-center text-[11px] font-semibold uppercase text-slate-600"         ,}
+
+                          , month
+                        )
+                      ))
+                    )
+                  )
+
+                  , _react2.default.createElement('tbody', null
+                    , visibleTasks.map((task, index) => (
+                      _react2.default.createElement('tr', { key: task.id, className: index % 2 === 0 ? "bg-white" : "bg-slate-50",}
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top font-medium text-slate-800"      ,}, selectedProduct.companyName)
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top font-medium text-slate-800"      ,}, selectedProduct.name)
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('textarea', {
+                            className: "min-h-16 w-44 rounded-md border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-blue-500"         ,
+                            value: task.task,
+                            onChange: (e) => updateTask(task.id, "task", e.target.value),}
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('select', {
+                            className: "w-36 rounded-md border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-blue-500"        ,
+                            value: task.department,
+                            onChange: (e) => updateTask(task.id, "department", e.target.value),}
+
+                            , DEPARTMENTS.map((dept) => (
+                              _react2.default.createElement('option', { key: dept, value: dept,}
+                                , dept
+                              )
+                            ))
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('div', { className: "relative",}
+                            , _react2.default.createElement(_lucidereact.Users, { className: "pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 text-slate-400"      ,} )
+                            , _react2.default.createElement('input', {
+                              className: "w-32 rounded-md border border-slate-300 py-1.5 pl-7 pr-2 text-xs outline-none focus:border-blue-500"         ,
+                              value: task.owner,
+                              onChange: (e) => updateTask(task.id, "owner", e.target.value),}
+                            )
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('select', {
+                            className: `w-24 rounded-md border px-2 py-1.5 text-xs outline-none ${STATUS_STYLES[task.status]}`,
+                            value: task.status,
+                            onChange: (e) => updateTask(task.id, "status", e.target.value),}
+
+                            , STATUS_OPTIONS.map((status) => (
+                              _react2.default.createElement('option', { key: status, value: status,}
+                                , status
+                              )
+                            ))
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('select', {
+                            className: `w-20 rounded-md border px-2 py-1.5 text-xs outline-none ${PRIORITY_STYLES[task.priority]}`,
+                            value: task.priority,
+                            onChange: (e) => updateTask(task.id, "priority", e.target.value),}
+
+                            , PRIORITY_OPTIONS.map((priority) => (
+                              _react2.default.createElement('option', { key: priority, value: priority,}
+                                , priority
+                              )
+                            ))
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('div', { className: `flex items-center gap-1 text-xs font-medium ${riskColor(task.risk)}`,}
+                            , _react2.default.createElement(_lucidereact.Flag, { className: "h-3.5 w-3.5" ,} )
+                            , _react2.default.createElement('select', {
+                              className: "w-16 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-500"          ,
+                              value: task.risk,
+                              onChange: (e) => updateTask(task.id, "risk", e.target.value),}
+
+                              , RISK_OPTIONS.map((risk) => (
+                                _react2.default.createElement('option', { key: risk, value: risk,}
+                                  , risk
+                                )
+                              ))
+                            )
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('div', { className: "relative",}
+                            , _react2.default.createElement(_lucidereact.CalendarDays, { className: "pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 text-slate-400"      ,} )
+                            , _react2.default.createElement('input', {
+                              type: "date",
+                              className: "w-32 rounded-md border border-slate-300 py-1.5 pl-7 pr-2 text-xs outline-none focus:border-blue-500"         ,
+                              value: task.dueDate,
+                              onChange: (e) => updateTask(task.id, "dueDate", e.target.value),}
+                            )
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('input', {
+                            type: "number",
+                            min: "1",
+                            max: "24",
+                            className: "w-14 rounded-md border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-blue-500"        ,
+                            value: task.startMonth,
+                            onChange: (e) => updateTask(task.id, "startMonth", Number(e.target.value)),}
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('input', {
+                            type: "number",
+                            min: "1",
+                            max: "24",
+                            className: "w-14 rounded-md border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-blue-500"        ,
+                            value: task.endMonth,
+                            onChange: (e) => updateTask(task.id, "endMonth", Number(e.target.value)),}
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top font-medium text-slate-700"      ,}
+                          , calcDuration(task.startMonth, task.endMonth)
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('textarea', {
+                            className: "min-h-16 w-40 rounded-md border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-blue-500"         ,
+                            value: task.dependency,
+                            onChange: (e) => updateTask(task.id, "dependency", e.target.value),}
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('div', { className: "relative",}
+                            , _react2.default.createElement(_lucidereact.MessageSquare, { className: "pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 text-slate-400"      ,} )
+                            , _react2.default.createElement('textarea', {
+                              className: "min-h-16 w-40 rounded-md border border-slate-300 py-1.5 pl-7 pr-2 text-xs outline-none focus:border-blue-500"          ,
+                              value: task.comments,
+                              onChange: (e) => updateTask(task.id, "comments", e.target.value),}
+                            )
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('input', {
+                            type: "date",
+                            className: "w-28 rounded-md border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-blue-500"        ,
+                            value: task.lastUpdate,
+                            onChange: (e) => updateTask(task.id, "lastUpdate", e.target.value),}
+                          )
+                        )
+
+                        , _react2.default.createElement('td', { className: "border-b border-slate-100 px-2 py-2 align-top"    ,}
+                          , _react2.default.createElement('button', {
+                            onClick: () => deleteTask(task.id),
+                            className: "rounded-md bg-red-50 p-1.5 text-red-700 hover:bg-red-100"    ,}
+
+                            , _react2.default.createElement(_lucidereact.Trash2, { className: "h-3.5 w-3.5" ,} )
+                          )
+                        )
+
+                        , MONTHS.map((month, monthIndex) => {
+                          const active = isTaskActiveInMonth(task, monthIndex);
+                          const done = task.status === "Completed";
+                          const blocked = task.status === "Blocked";
+                          const review = task.status === "Under Review";
+
+                          let cellColor = "bg-white";
+                          if (active && done) cellColor = "bg-emerald-300";
+                          else if (active && blocked) cellColor = "bg-red-300";
+                          else if (active && review) cellColor = "bg-amber-300";
+                          else if (active) cellColor = "bg-blue-300";
+                          else if (index % 2 !== 0) cellColor = "bg-slate-50";
+
+                          return (
+                            _react2.default.createElement('td', {
+                              key: `${task.id}-${month}`,
+                              className: `border-b border-slate-100 px-1.5 py-1.5 text-center ${cellColor}`,}
+
+                              , active ? _react2.default.createElement('div', { className: "mx-auto h-3 w-6 rounded-full bg-white/70"    ,} ) : _react2.default.createElement('div', { className: "h-3 w-6" ,} )
+                            )
+                          );
+                        })
+                      )
+                    ))
+
+                    , visibleTasks.length === 0 && (
+                      _react2.default.createElement('tr', null
+                        , _react2.default.createElement('td', { colSpan: 16 + MONTHS.length, className: "px-4 py-10 text-center text-xs text-slate-500"    ,}, "No tasks found for the current filters."
+
+                        )
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          ) : (
+            _react2.default.createElement('div', { className: "p-6",}
+              , _react2.default.createElement(EmptyState, { title: `No product selected in ${activeCategory}`,} )
+            )
+          )
+        )
+      )
+    );
+  }
+
+  if (!storageReady) {
+    return (
+      _react2.default.createElement('div', { className: "min-h-screen bg-slate-100 p-6"  ,}
+        , _react2.default.createElement('div', { className: "mx-auto max-w-3xl rounded-xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-200"        ,}
+          , _react2.default.createElement(_lucidereact.Clock3, { className: "mx-auto h-8 w-8 animate-pulse text-slate-400"    ,} )
+          , _react2.default.createElement('h2', { className: "mt-4 text-base font-semibold text-slate-900"   ,}, "Loading saved data..."  )
+          , _react2.default.createElement('p', { className: "mt-2 text-xs text-slate-500"  ,}, "Initializing browser persistence and product tracker state."
+
+          )
+        )
+      )
+    );
+  }
+
+  return (
+    _react2.default.createElement('div', { className: "min-h-screen bg-slate-100 text-slate-800"  ,}
+      , _react2.default.createElement('div', { className: "mx-auto w-full max-w-screen-2xl p-3 md:p-4"    ,}
+        , _react2.default.createElement('div', { className: "mb-3 rounded-xl bg-gradient-to-r from-slate-900 to-slate-800 px-4 py-4 text-white shadow-sm"        ,}
+          , _react2.default.createElement('div', { className: "flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between"     ,}
+            , _react2.default.createElement('div', null
+              , _react2.default.createElement('h1', { className: "flex items-center gap-2.5 text-xl font-bold"    ,}
+                , _react2.default.createElement(_lucidereact.LayoutDashboard, { className: "h-6 w-6 text-blue-300"  ,} ), "Product Registration Tracker"
+
+              )
+              , _react2.default.createElement('p', { className: "mt-1 text-xs text-slate-300"  ,}, "Thin single-line ribbon with File tab on the far left."
+
+              )
+            )
+            , _react2.default.createElement('div', { className: "flex flex-wrap items-center gap-2"   ,}
+              , _react2.default.createElement(SaveIndicator, { state: saveState, dark: true, compact: true,} )
+            )
+          )
+        )
+
+        , _react2.default.createElement('div', { className: "mb-3 rounded-xl bg-white p-2 shadow-sm ring-1 ring-slate-200"      ,}
+          , _react2.default.createElement('div', { className: "flex flex-wrap gap-2"  ,}
+            , _react2.default.createElement(NavTab, {
+              active: currentPage === "tracking",
+              icon: _react2.default.createElement(_lucidereact.ClipboardList, { className: "h-3.5 w-3.5" ,} ),
+              label: "Product Tracking" ,
+              onClick: () => setCurrentPage("tracking"),
+              compact: true,}
+            )
+            , _react2.default.createElement(NavTab, {
+              active: currentPage === "tower",
+              icon: _react2.default.createElement(_lucidereact.PanelsTopLeft, { className: "h-3.5 w-3.5" ,} ),
+              label: "Tower",
+              onClick: () => setCurrentPage("tower"),
+              compact: true,}
+            )
+            , _react2.default.createElement(NavTab, {
+              active: currentPage === "kpis",
+              icon: _react2.default.createElement(_lucidereact.BarChart3, { className: "h-3.5 w-3.5" ,} ),
+              label: "KPIs",
+              onClick: () => setCurrentPage("kpis"),
+              compact: true,}
+            )
+          )
+        )
+
+        , renderOfficeStyleRibbon()
+
+        , currentPage === "tracking" && renderTrackingPage()
+        , currentPage === "tower" && renderTowerPage()
+        , currentPage === "kpis" && renderKpiPage()
+      )
+    )
+  );
+} exports.default = ProductRegistrationTracker;
+
+function SaveIndicator({ state, dark = false, compact = false }) {
+  const base = dark ? "border-white/20 bg-white/10 text-white" : "border-slate-200 bg-slate-50 text-slate-700";
+  const size = compact ? "px-2.5 py-1 text-[11px]" : "px-3 py-1 text-sm";
+  const iconSize = compact ? "h-3.5 w-3.5" : "h-4 w-4";
+
+  if (state === "saving") {
+    return (
+      _react2.default.createElement('div', { className: `inline-flex items-center gap-1.5 rounded-full border ${size} ${base}`,}
+        , _react2.default.createElement(_lucidereact.Save, { className: `${iconSize} animate-pulse`,} ), "Auto-saving..."
+
+      )
+    );
+  }
+
+  if (state === "error") {
+    return (
+      _react2.default.createElement('div', {
+        className: `inline-flex items-center gap-1.5 rounded-full border ${size} ${
+          dark ? "border-red-300/40 bg-red-500/20 text-red-100" : "border-red-200 bg-red-50 text-red-700"
+        }`,}
+
+        , _react2.default.createElement(_lucidereact.Database, { className: iconSize,} ), "Save failed"
+
+      )
+    );
+  }
+
+  return (
+    _react2.default.createElement('div', { className: `inline-flex items-center gap-1.5 rounded-full border ${size} ${base}`,}
+      , _react2.default.createElement(_lucidereact.CheckCircle2, { className: `${iconSize} text-emerald-500`,} ), "All changes saved"
+
+    )
+  );
+}
+
+function NavTab({ active, icon, label, onClick, compact = false }) {
+  return (
+    _react2.default.createElement('button', {
+      onClick: onClick,
+      className: `flex items-center gap-1.5 rounded-lg font-medium transition ${
+        compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"
+      } ${
+        active ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+      }`,}
+
+      , icon
+      , label
+    )
+  );
+}
+
+function RibbonTabThin({ active, label, onClick, file = false }) {
+  return (
+    _react2.default.createElement('button', {
+      onClick: onClick,
+      className: `rounded-md px-3 py-1 text-[11px] font-medium transition ${
+        file
+          ? active
+            ? "bg-blue-700 text-white"
+            : "bg-blue-600 text-white hover:bg-blue-700"
+          : active
+          ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200"
+          : "text-slate-600 hover:bg-white hover:text-slate-900"
+      }`,}
+
+      , label
+    )
+  );
+}
+
+function ThinCommandButton({ icon, label, onClick, disabled = false }) {
+  return (
+    _react2.default.createElement('button', {
+      onClick: onClick,
+      disabled: disabled,
+      className: "inline-flex h-7 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 text-[11px] font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"               ,}
+
+      , icon
+      , label
+    )
+  );
+}
+
+function ThinCommandDivider() {
+  return _react2.default.createElement('div', { className: "mx-0.5 h-5 w-px bg-slate-200"   ,} );
+}
+
+function ThinSelect({ value, onChange, children }) {
+  return (
+    _react2.default.createElement('select', {
+      className: "h-7 rounded-md border border-slate-300 bg-white px-2 text-[11px] outline-none focus:border-blue-500"        ,
+      value: value,
+      onChange: onChange,}
+
+      , children
+    )
+  );
+}
+
+function ThinLabel({ children }) {
+  return _react2.default.createElement('span', { className: "px-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500"     ,}, children);
+}
+
+function ThinInfoPill({ label, value, wide = false }) {
+  return (
+    _react2.default.createElement('div', {
+      className: `inline-flex h-7 items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 text-[11px] text-slate-700 ${
+        wide ? "max-w-56" : ""
+      }`,}
+
+      , _react2.default.createElement('span', { className: "font-semibold text-slate-500" ,}, label, ":")
+      , _react2.default.createElement('span', { className: `font-medium ${wide ? "truncate" : ""}`,}, value)
+    )
+  );
+}
+
+function EmptyState({ title }) {
+  return (
+    _react2.default.createElement('div', { className: "rounded-xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200"      ,}
+      , _react2.default.createElement(_lucidereact.Package2, { className: "mx-auto h-8 w-8 text-slate-400"   ,} )
+      , _react2.default.createElement('h2', { className: "mt-3 text-lg font-semibold text-slate-900"   ,}, title)
+      , _react2.default.createElement('p', { className: "mt-2 text-xs text-slate-600"  ,}, "Select or create a product to continue."      )
+    )
+  );
+}
+
+function StatTile({ label, value, tone = "slate", compact = false }) {
+  const styles = {
+    slate: "bg-slate-100 text-slate-800",
+    emerald: "bg-emerald-100 text-emerald-700",
+    blue: "bg-blue-100 text-blue-700",
+    amber: "bg-amber-100 text-amber-700",
+    red: "bg-red-100 text-red-700",
+    orange: "bg-orange-100 text-orange-700",
+    indigo: "bg-indigo-100 text-indigo-700",
+  };
+
+  return (
+    _react2.default.createElement('div', { className: `rounded-lg ${compact ? "p-2.5" : "p-3"} ${styles[tone]}`,}
+      , _react2.default.createElement('div', { className: compact ? "text-[10px] font-medium opacity-80" : "text-xs font-medium opacity-80",}
+        , label
+      )
+      , _react2.default.createElement('div', { className: compact ? "mt-1 text-base font-bold" : "mt-1 text-lg font-bold",}, value)
+    )
+  );
+}
+
+function MiniKpi({ label, value, tone = "slate" }) {
+  const styles = {
+    slate: "bg-slate-100 text-slate-800",
+    emerald: "bg-emerald-100 text-emerald-700",
+    blue: "bg-blue-100 text-blue-700",
+    amber: "bg-amber-100 text-amber-700",
+    red: "bg-red-100 text-red-700",
+    orange: "bg-orange-100 text-orange-700",
+    indigo: "bg-indigo-100 text-indigo-700",
+  };
+
+  return (
+    _react2.default.createElement('div', { className: `rounded-lg p-2.5 ${styles[tone]}`,}
+      , _react2.default.createElement('div', { className: "text-[10px] font-medium opacity-80"  ,}, label)
+      , _react2.default.createElement('div', { className: "mt-1 text-base font-bold"  ,}, value)
+    )
+  );
+}
+</script></head>
+  <body>
+  
+
+<div id="preview-app"></div></body></html>
